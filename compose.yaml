@@ -1,0 +1,39 @@
+# 두 DB에 같은 CPU·메모리 상한을 준다. 바꾸면 docs/experiments 의 해당 기록에 적는다.
+# 계정은 로컬 실험 전용이고, 포트는 이 PC에서만 열린다.
+services:
+  mysql:
+    image: mysql:8.4.13
+    ports: ["127.0.0.1:13306:3306"]
+    environment:
+      MYSQL_DATABASE: trade
+      MYSQL_USER: bench
+      MYSQL_PASSWORD: bench
+      MYSQL_ROOT_PASSWORD: bench
+    cpus: 4
+    mem_limit: 3g
+    volumes: ["mysql-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -ubench -pbench --silent"]
+      interval: 5s
+      retries: 30
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8
+    ports: ["127.0.0.1:18123:8123", "127.0.0.1:19000:9000"]
+    environment:
+      CLICKHOUSE_DB: trade
+      CLICKHOUSE_USER: bench
+      CLICKHOUSE_PASSWORD: bench
+    cpus: 4
+    mem_limit: 3g
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    volumes: ["clickhouse-data:/var/lib/clickhouse"]
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user bench --password bench --query 'SELECT 1'"]
+      interval: 5s
+      retries: 30
+
+volumes:
+  mysql-data:
+  clickhouse-data:

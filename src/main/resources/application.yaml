@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: trade-olap
+  datasource:
+    url: jdbc:mysql://localhost:13306/trade
+    username: bench
+    password: bench
+
+clickhouse:
+  url: jdbc:clickhouse://localhost:18123/trade
+  username: bench
+  password: bench
