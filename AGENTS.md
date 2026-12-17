@@ -11,6 +11,7 @@
 | 하려는 일 | 읽을 문서 |
 |---|---|
 | 새 시도, 측정 | `docs/experiments/_template.md`, `docs/conventions.md`의 측정 절 |
+| 비교할 집계, 조회 API 항목 고르기 | `docs/metrics.md` |
 | 방식 고르기 | `docs/decisions/` |
 | 커밋, 태그, 문서 갱신 | `docs/conventions.md` |
 | 개념이 막힐 때 | `docs/questions.md`, `docs/glossary.md` |
