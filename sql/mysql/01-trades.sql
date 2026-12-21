@@ -5,6 +5,7 @@ CREATE TABLE trades (
     buyer_order_id  BIGINT        NOT NULL COMMENT '매수 주문번호',
     seller_order_id BIGINT        NOT NULL COMMENT '매도 주문번호',
     traded_at       DATETIME(6)   NOT NULL COMMENT '거래 시각, 한국 시간(KST)',
+    taker_side      ENUM('BUY','SELL') NOT NULL COMMENT '체결을 일으킨 쪽(테이커). BUY 또는 SELL',
     symbol          CHAR(6)       NOT NULL COMMENT '종목 코드. 예: 005930',
     exchange        CHAR(3)       NOT NULL COMMENT '체결된 거래소. KRX 또는 NXT',
     buyer_id        BIGINT        NOT NULL COMMENT '매수자',
